@@ -1,0 +1,114 @@
+{
+    "product": [
+        {
+            "pid": 1,
+            "name": "Fresh Atlantic Salmon Fillet",
+            "description": "Premium grade fresh Norwegian salmon fillet, harvested daily. Rich in Omega-3 fatty acids and ideal for grilling, baking, or pan-searing.",
+            "imagepath": "images/salmon.jpg",
+            "category": "fish",
+            "subcategory": "freshFish",
+            "price": "12.99",
+            "origin": "Norway",
+            "weight": "500g"
+        },
+        {
+            "pid": 2,
+            "name": "Wild Sea Bass",
+            "description": "Fresh wild sea bass with firm white meat and a mild flavour. Ideal for grilling or baking.",
+            "imagepath": "images/seabass.jpg",
+            "category": "fish",
+            "subcategory": "freshFish",
+            "price": "14.50",
+            "origin": "Spain",
+            "weight": "400g"
+        },
+        {
+            "pid": 3,
+            "name": "Gilt-Head Bream",
+            "description": "Fresh Mediterranean gilt-head bream with tender white meat. Perfect for the oven or the pan.",
+            "imagepath": "images/gilthead.jpg",
+            "category": "fish",
+            "subcategory": "freshFish",
+            "price": "9.95",
+            "origin": "Spain",
+            "weight": "450g"
+        },
+        {
+            "pid": 4,
+            "name": "Fresh Turbot",
+            "description": "Fresh Atlantic turbot with fine, firm and juicy white meat. A great choice for a special dinner.",
+            "imagepath": "images/turbot.jpg",
+            "category": "fish",
+            "subcategory": "freshFish",
+            "price": "22.75",
+            "origin": "Spain (Galicia)",
+            "weight": "1kg"
+        },
+        {
+            "pid": 5,
+            "name": "Chicken Breast Fillet",
+            "description": "Fresh chicken breast fillets without skin and bones. Lean meat for the pan or the grill.",
+            "imagepath": "images/chicken.jpg",
+            "category": "meat",
+            "subcategory": "poultry",
+            "price": "6.49",
+            "origin": "Germany",
+            "weight": "500g"
+        },
+        {
+            "pid": 6,
+            "name": "Turkey Breast",
+            "description": "Fresh turkey breast in one piece. Very low in fat and good for roasting.",
+            "imagepath": "images/turkey.jpg",
+            "category": "meat",
+            "subcategory": "poultry",
+            "price": "7.95",
+            "origin": "Germany",
+            "weight": "600g"
+        },
+        {
+            "pid": 7,
+            "name": "Beef Sirloin Steak",
+            "description": "Tender beef sirloin steak with a little fat on the edge. Best on a very hot pan.",
+            "imagepath": "images/sirloin.jpg",
+            "category": "meat",
+            "subcategory": "beefPork",
+            "price": "18.90",
+            "origin": "Ireland",
+            "weight": "400g"
+        },
+        {
+            "pid": 8,
+            "name": "Pork Loin",
+            "description": "Fresh pork loin from Bavarian farms. You can roast it whole or cut it into chops.",
+            "imagepath": "images/porkloin.jpg",
+            "category": "meat",
+            "subcategory": "beefPork",
+            "price": "8.25",
+            "origin": "Germany (Bavaria)",
+            "weight": "800g"
+        },
+        {
+            "pid": 9,
+            "name": "Fresh King Prawns",
+            "description": "Big raw king prawns with shell. Great for the grill, pasta or paella.",
+            "imagepath": "images/prawns.jpg",
+            "category": "fish",
+            "subcategory": "seafood",
+            "price": "16.40",
+            "origin": "Spain",
+            "weight": "500g"
+        },
+        {
+            "pid": 10,
+            "name": "Fresh Mussels",
+            "description": "Live mussels from the Atlantic coast, cleaned and ready to cook. Steam them with white wine.",
+            "imagepath": "images/mussels.jpg",
+            "category": "fish",
+            "subcategory": "seafood",
+            "price": "5.99",
+            "origin": "Spain (Galicia)",
+            "weight": "1kg"
+        }
+    ]
+}
