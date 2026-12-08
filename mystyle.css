@@ -265,8 +265,8 @@ a.button-link.outline:hover {
 /* Contenido */
 /* Content */
 
-/* Task 1: todo el contenido centrado 
-/* Task 1: he whole content is centered */
+/* Task 1: todo el contenido centrado */
+/* Task 1: the whole content is centered */
 .container {
     max-width: 1100px;
     min-height: 65vh;   /* so the footer is not in the middle on short pages */
@@ -309,6 +309,12 @@ a.button-link.outline:hover {
 .card.centered,
 .card.centered p {
     text-align: center;
+}
+
+/* Sheet 4 Task 4: aviso cuando falta el parametro o no existe */
+/* Sheet 4 Task 4: warning when the parameter is missing or wrong */
+.notice {
+    border-top: 5px solid var(--orange);
 }
 
 /* Ultima pagina visitada, para volver atrás */
@@ -743,7 +749,10 @@ button.secondary:hover {
 
 /* Formulario de compra */
 /* Purchase form */
-form.buy-form {
+/* Sheet 4 Task 4: el formulario de comparar tambien va sin marco, ya esta dentro de una card */
+/* Sheet 4 Task 4: the compare form also has no frame, it is already inside a card */
+form.buy-form,
+form.compare-form {
     width: 100%;
     padding: 0;
     margin: 0;
@@ -753,6 +762,19 @@ form.buy-form {
 
 form.buy-form input[type="number"] {
     width: 100px;
+}
+
+/* Sheet 4 Task 4: desplegables del formulario de comparar, como los inputs */
+/* Sheet 4 Task 4: drop-down lists of the compare form, like the inputs */
+form.compare-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--card);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
 }
 
 /* Enlaces horizontales */
