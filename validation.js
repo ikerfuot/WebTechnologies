@@ -77,24 +77,24 @@ function checkRepeat() {
     return true;
 }
 
-// Task 1: formulario de login, solo va a customer.html si todo es correcto
-// Task 1: login form, it only goes to customer.html if everything is correct
+// Task 1: formulario de login, solo va a customer.php si todo es correcto
+// Task 1: login form, it only goes to customer.php if everything is correct
 function checkLogin() {
     let usernameOk = checkUsername();
     let passwordOk = checkPassword();
     if (usernameOk && passwordOk) {
-        location.href = 'customer.html';
+        location.href = 'customer.php';
     }
 }
 
-// Task 1: formulario de registro, solo va a login.html si todo es correcto
-// Task 1: registration form, it only goes to login.html if everything is correct
+// Task 1: formulario de registro, solo va a login.php si todo es correcto
+// Task 1: registration form, it only goes to login.php if everything is correct
 function checkRegistration() {
     let usernameOk = checkUsername();
     let passwordOk = checkPassword();
     let repeatOk = checkRepeat();
     if (usernameOk && passwordOk && repeatOk) {
-        location.href = 'login.html';
+        location.href = 'login.php';
     }
 }
 
@@ -106,6 +106,6 @@ function checkProfile() {
     let repeatOk = checkRepeat();
     if (usernameOk && passwordOk && repeatOk) {
         alert('Your profile was updated.');
-        location.href = 'customer.html';
+        location.href = 'customer.php';
     }
 }
