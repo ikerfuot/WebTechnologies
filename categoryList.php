@@ -1,6 +1,6 @@
 <?php
-    // Sheet 4 Task 4: leemos el JSON, estas dos funciones las buscamos en el manual de PHP
-    // Sheet 4 Task 4: we read the JSON, we looked up these two functions in the PHP manual
+    // Sheet 4 Task 4: leemos el JSON
+    // Sheet 4 Task 4: we read the JSON
     $data = json_decode(file_get_contents('products.json'), true);
     $products = $data['product'];
 
@@ -17,8 +17,8 @@
     // Category of each subcategory, for the breadcrumb
     $parents = array("poultry" => "meat", "beefPork" => "meat", "freshFish" => "fish", "seafood" => "fish");
 
-    // Sheet 4 Task 4: miramos si llega subcategory o category y si el valor es correcto
-    // Sheet 4 Task 4: we check if subcategory or category arrives and if the value is correct
+    // Sheet 4 Task 4: miramos si llega subcategory o category en el enlace y si el valor es correcto
+    // Sheet 4 Task 4: we check if subcategory or category arrives at the linkand if the value is correct
     $message = "";
     $field = "";
     $value = "";
@@ -56,7 +56,7 @@
     }
 
     // Sheet 4 Task 4: solo los productos de la categoria o subcategoria elegida
-    // Sheet 4 Task 4: only the products of the chosen category or subcategory
+    // Sheet 4 Task 4: only the products from the chosen category or subcategory
     $list = array();
     if ($message == "") {
         foreach ($products as $product) {
@@ -167,7 +167,7 @@
                     <ul class="product-list">
                         <?php
                             // Sheet 4 Task 4: una tarjeta por producto, con los datos del JSON
-                            // Sheet 4 Task 4: one card for each product, with the data of the JSON
+                            // Sheet 4 Task 4: one card for each product, with the data from the JSON
                             foreach ($list as $product) {
                                 $quantityId = "quantity" . $product["pid"];
                         ?>

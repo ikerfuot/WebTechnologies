@@ -1,6 +1,6 @@
 <?php
-    // Sheet 4 Task 4: leemos el JSON, estas dos funciones las buscamos en el manual de PHP
-    // Sheet 4 Task 4: we read the JSON, we looked up these two functions in the PHP manual
+    // Sheet 4 Task 4: leemos el JSON
+    // Sheet 4 Task 4: we read the JSON
     $data = json_decode(file_get_contents('products.json'), true);
     $products = $data['product'];
 
@@ -75,8 +75,8 @@
             }
         }
     } else {
-        // Sheet 4 Task 4: el codigo de la hoja, guardamos el aviso para verlo en una card
-        // Sheet 4 Task 4: the code of the sheet, we save the warning to show it in a card
+        // Sheet 4 Task 4: el id de la hoja, guardamos el aviso para verlo en una card
+        // Sheet 4 Task 4: the id of the sheet, we save the warning to show it in a card
         if (isset($_GET["pid"])) {
             if (empty($_GET["pid"])) {
                 $message = "No value for the parameter!";
@@ -148,7 +148,7 @@
             </p>
             <?php } else { ?>
             <!-- Sheet 4 Task 4: ficha del producto con los datos del JSON -->
-            <!-- Sheet 4 Task 4: product page with the data of the JSON -->
+            <!-- Sheet 4 Task 4: product page with the data from the JSON -->
             <p class="breadcrumb"><a href="index.php">Home</a> &gt; <a href="categoryList.php?category=<?php echo $product["category"]; ?>"><?php echo $categoryNames[$product["category"]]; ?></a> &gt; <a href="categoryList.php?subcategory=<?php echo $product["subcategory"]; ?>"><?php echo $subcategoryNames[$product["subcategory"]]; ?></a> &gt; <?php echo $product["name"]; ?></p>
             <div class="row">
                 <!-- imagen - picture -->

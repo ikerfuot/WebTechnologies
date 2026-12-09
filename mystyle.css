@@ -764,8 +764,8 @@ form.buy-form input[type="number"] {
     width: 100px;
 }
 
-/* Sheet 4 Task 4: desplegables del formulario de comparar, como los inputs */
-/* Sheet 4 Task 4: drop-down lists of the compare form, like the inputs */
+/* Sheet 4 Task 4: desplegables del formulario de comparar */
+/* Sheet 4 Task 4: drop-down lists of the compare form */
 form.compare-form select {
     width: 100%;
     padding: 10px 12px;
