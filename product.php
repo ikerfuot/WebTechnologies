@@ -1,8 +1,17 @@
 <?php
-    // Sheet 4 Task 4: leemos el JSON
-    // Sheet 4 Task 4: we read the JSON
-    $data = json_decode(file_get_contents('products.json'), true);
-    $products = $data['product'];
+    session_start();
+    require_once 'functions.php';
+
+    // Sheet 4 Task 4: leemos el JSON (desde la Sheet 5 con loadProducts)
+    // Sheet 4 Task 4: we read the JSON (since Sheet 5 with loadProducts)
+    $products = loadProducts();
+
+    // Sheet 5 Task 1: anadir al carrito y favoritos, antes de pintar la cabecera
+    // Sheet 5 Task 1: add to cart and favorites, before the header is printed
+    $error = "";
+    $success = "";
+    handleShopPost($products, currentUser(), $error, $success);
+    $user = currentUser();
 
     // Nombres que se ven en las migas de pan
     // Names shown in the breadcrumb
@@ -13,19 +22,6 @@
         "freshFish" => "Fresh Fish",
         "seafood" => "Seafood"
     );
-
-    // Busca un producto por su pid, si no esta devuelve NULL
-    // Looks for a product by its pid, if it is not there it returns NULL
-    function findProduct($products, $pid) {
-        foreach ($products as $product) {
-            // el pid de la URL es texto, por eso == y no ===
-            // the pid of the URL is text, that is why == and not ===
-            if ($product["pid"] == $pid) {
-                return $product;
-            }
-        }
-        return NULL;
-    }
 
     // Card con un aviso y un enlace a la portada
     // Card with a warning and a link to the homepage
@@ -118,9 +114,9 @@
             <div class="menu">
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="login.php">Customer Area</a></li>
+                    <?php showUserLinks($user); ?>
                     <li><a href="about.php">Seller Information</a></li>
-                    <li><a class="cart-button" href="shoppingCart.php">Shopping Cart</a></li>
+                    <?php showCartLink(); ?>
                     <!-- Task 2: botones de estilo, llaman a funciones de darkmode.js -->
                     <!-- Task 2: style buttons, they call functions of darkmode.js -->
                     <li><button type="button" onclick="toggleDark()">Dark mode</button></li>
@@ -129,6 +125,7 @@
             </div>
         </div>
         <div class="container">
+            <?php showFeedback($error, $success); ?>
             <?php if ($message != "") { showNotice($message); } else if ($compare) { ?>
             <!-- Sheet 4 Task 4: los dos productos uno al lado del otro -->
             <!-- Sheet 4 Task 4: the two products next to each other -->
@@ -168,13 +165,19 @@
                             <p><strong>Weight:</strong> <?php echo $product["weight"]; ?></p>
                         </div>
                         <hr>
-                        <form class="buy-form" action="shoppingCart.php" method="get">
+                        <!-- Sheet 5 Task 1: anadir al carrito desde la ficha -->
+                        <!-- Sheet 5 Task 1: add to cart from the product page -->
+                        <form class="buy-form" action="product.php?pid=<?php echo $product["pid"]; ?>" method="post">
+                            <input type="hidden" name="pid" value="<?php echo $product["pid"]; ?>">
                             <p>
                                 <label for="quantity">Quantity:</label>
                                 <input type="number" id="quantity" name="quantity" value="1" min="1">
                             </p>
                             <p>
-                                <input type="submit" value="Add to Shopping Cart">
+                                <input type="submit" name="cartButton" value="Add to Shopping Cart">
+                                <!-- Sheet 5 Task 4: boton de favoritos -->
+                                <!-- Sheet 5 Task 4: favorites button -->
+                                <?php if ($user == NULL || $user["role"] === "customer") { showFavoriteButton($user, $product["pid"]); } ?>
                             </p>
                         </form>
                         <hr>

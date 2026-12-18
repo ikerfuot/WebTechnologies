@@ -77,35 +77,28 @@ function checkRepeat() {
     return true;
 }
 
-// Task 1: formulario de login, solo va a customer.php si todo es correcto
-// Task 1: login form, it only goes to customer.php if everything is correct
+// Sheet 5 Task 1: formulario de login, con false el formulario no se envia
+// Sheet 5 Task 1: login form, with false the form is not sent
 function checkLogin() {
     let usernameOk = checkUsername();
     let passwordOk = checkPassword();
-    if (usernameOk && passwordOk) {
-        location.href = 'customer.php';
-    }
+    return usernameOk && passwordOk;
 }
 
-// Task 1: formulario de registro, solo va a login.php si todo es correcto
-// Task 1: registration form, it only goes to login.php if everything is correct
+// Sheet 5 Task 1: formulario de registro, con false el formulario no se envia
+// Sheet 5 Task 1: registration form, with false the form is not sent
 function checkRegistration() {
     let usernameOk = checkUsername();
     let passwordOk = checkPassword();
     let repeatOk = checkRepeat();
-    if (usernameOk && passwordOk && repeatOk) {
-        location.href = 'login.php';
-    }
+    return usernameOk && passwordOk && repeatOk;
 }
 
-// Task 1: formulario del perfil, mismas reglas que el registro
-// Task 1: profile form, same rules as the registration
+// Sheet 5 Task 1: formulario del perfil, mismas reglas que el registro
+// Sheet 5 Task 1: profile form, same rules as the registration
 function checkProfile() {
     let usernameOk = checkUsername();
     let passwordOk = checkPassword();
     let repeatOk = checkRepeat();
-    if (usernameOk && passwordOk && repeatOk) {
-        alert('Your profile was updated.');
-        location.href = 'customer.php';
-    }
+    return usernameOk && passwordOk && repeatOk;
 }

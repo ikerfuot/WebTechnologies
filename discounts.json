@@ -1,0 +1,12 @@
+{
+    "rule": [
+        {
+            "every": 10,
+            "percent": 10
+        },
+        {
+            "every": 20,
+            "percent": 20
+        }
+    ]
+}

@@ -1,8 +1,17 @@
 <?php
-    // Sheet 4 Task 4: leemos el JSON
-    // Sheet 4 Task 4: we read the JSON
-    $data = json_decode(file_get_contents('products.json'), true);
-    $products = $data['product'];
+    session_start();
+    require_once 'functions.php';
+
+    // Sheet 4 Task 4: leemos el JSON (desde la Sheet 5 con loadProducts)
+    // Sheet 4 Task 4: we read the JSON (since Sheet 5 with loadProducts)
+    $products = loadProducts();
+
+    // Sheet 5 Task 1: anadir al carrito y favoritos, antes de pintar la cabecera
+    // Sheet 5 Task 1: add to cart and favorites, before the header is printed
+    $error = "";
+    $success = "";
+    handleShopPost($products, currentUser(), $error, $success);
+    $user = currentUser();
 
     // Nombres que se ven en la pagina
     // Names shown on the page
@@ -101,9 +110,9 @@
             <div class="menu">
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="login.php">Customer Area</a></li>
+                    <?php showUserLinks($user); ?>
                     <li><a href="about.php">Seller Information</a></li>
-                    <li><a class="cart-button" href="shoppingCart.php">Shopping Cart</a></li>
+                    <?php showCartLink(); ?>
                     <!-- Task 2: botones de estilo, llaman a funciones de darkmode.js -->
                     <!-- Task 2: style buttons, they call functions of darkmode.js -->
                     <li><button type="button" onclick="toggleDark()">Dark mode</button></li>
@@ -112,6 +121,7 @@
             </div>
         </div>
         <div class="container">
+            <?php showFeedback($error, $success); ?>
             <?php if ($message != "") { showNotice($message); } else { ?>
             <!-- Sheet 4 Task 4: migas de pan segun el parametro de la URL -->
             <!-- Sheet 4 Task 4: breadcrumb depending on the URL parameter -->
@@ -176,11 +186,20 @@
                             <h3><?php echo $product["name"]; ?></h3>
                             <p class="description"><?php echo $product["description"]; ?></p>
                             <p class="price"><span class="amount"><?php echo $product["price"]; ?></span> EUR <span class="unit">/ portion</span></p>
-                            <p>
-                                <label for="<?php echo $quantityId; ?>">Quantity:</label>
-                                <input type="number" id="<?php echo $quantityId; ?>" value="1" min="1">
-                            </p>
-                            <button type="button" onclick="addToCollection('<?php echo $product["name"]; ?>', <?php echo $product["price"]; ?>, '<?php echo $quantityId; ?>')">Add to collection list</button>
+                            <!-- Sheet 5 Task 1: anadir al carrito, el pid va en un campo oculto -->
+                            <!-- Sheet 5 Task 1: add to cart, the pid goes in a hidden field -->
+                            <form class="plain-form" action="categoryList.php?<?php echo $field . "=" . $value; ?>" method="post">
+                                <input type="hidden" name="pid" value="<?php echo $product["pid"]; ?>">
+                                <p>
+                                    <label for="<?php echo $quantityId; ?>">Quantity:</label>
+                                    <input type="number" id="<?php echo $quantityId; ?>" name="quantity" value="1" min="1">
+                                </p>
+                                <input type="submit" name="cartButton" value="Add to cart">
+                                <button type="button" class="secondary" onclick="addToCollection('<?php echo $product["name"]; ?>', <?php echo $product["price"]; ?>, '<?php echo $quantityId; ?>')">Add to collection list</button>
+                                <!-- Sheet 5 Task 4: boton de favoritos -->
+                                <!-- Sheet 5 Task 4: favorites button -->
+                                <?php if ($user == NULL || $user["role"] === "customer") { showFavoriteButton($user, $product["pid"]); } ?>
+                            </form>
                             <a class="button-link outline" href="product.php?pid=<?php echo $product["pid"]; ?>">View Details</a>
                         </li>
                         <?php } ?>

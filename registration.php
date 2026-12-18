@@ -1,3 +1,16 @@
+<?php
+    session_start();
+    require_once 'functions.php';
+
+    // Sheet 5 Task 1: registro de verdad, el usuario se guarda en users.json
+    // Sheet 5 Task 1: real registration, the user is saved in users.json
+    $error = "";
+    $created = false;
+    if (isset($_POST["registerButton"])) {
+        $created = registerUser($error);
+    }
+    $user = currentUser();
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -15,9 +28,9 @@
             <div class="menu">
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="login.php">Customer Area</a></li>
+                    <?php showUserLinks($user); ?>
                     <li><a href="about.php">Seller Information</a></li>
-                    <li><a class="cart-button" href="shoppingCart.php">Shopping Cart</a></li>
+                    <?php showCartLink(); ?>
                     <!-- Task 2: botones de estilo, llaman a funciones de darkmode.js -->
                     <!-- Task 2: style buttons, they call functions of darkmode.js -->
                     <li><button type="button" onclick="toggleDark()">Dark mode</button></li>
@@ -28,7 +41,15 @@
         <div class="container narrow">
             <h1>Customer Registration</h1>
             <p>Please enter your details to create a new user account.</p>
-            <form action="login.php" method="get">
+            <?php showFeedback($error, ""); ?>
+            <?php if ($created) { ?>
+            <div class="card centered">
+                <h2>Your account was created</h2>
+                <p>You can log in now with your username and password.</p>
+                <a class="button-link" href="login.php">Go to Login</a>
+            </div>
+            <?php } else { ?>
+            <form action="registration.php" method="post">
                 <p>
                     <label for="username">Username:</label>
                     <input type="text" id="username" name="username">
@@ -45,12 +66,13 @@
                     <span class="message" id="confirmPasswordMessage"></span>
                 </p>
                 <p>
+                    <!-- Task 1: el boton valida y solo si todo esta bien se envia el formulario -->
+                    <!-- Task 1: the button validates and the form is only sent if all is correct -->
+                    <input type="submit" name="registerButton" value="Register" onclick="return checkRegistration()">
                     <a href="login.php"><button type="button" class="secondary">Cancel</button></a>
-                    <!-- Task 1: el boton valida y solo si todo esta bien va a login.php -->
-                    <!-- Task 1: the button validates and only goes to login.php if all is correct -->
-                    <button type="button" onclick="checkRegistration()">Register</button>
                 </p>
             </form>
+            <?php } ?>
             <p>
                 <a href="index.php">Return to Homepage</a>
             </p>

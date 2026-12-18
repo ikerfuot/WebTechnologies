@@ -1,3 +1,23 @@
+<?php
+    session_start();
+    require_once 'functions.php';
+
+    // Sheet 5 Task 1: login de verdad contra users.json
+    // Sheet 5 Task 1: real login against users.json
+    $error = "";
+    if (isset($_POST["loginButton"])) {
+        loginUser($error);
+    }
+    $user = currentUser();
+    $newOrders = array();
+    if ($user != NULL && $user["role"] === "admin") {
+        foreach (loadList("orders.json", "order") ?? array() as $order) {
+            if ($order["state"] === "ordered") {
+                $newOrders[] = $order;
+            }
+        }
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -15,9 +35,9 @@
             <div class="menu">
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="login.php">Customer Area</a></li>
+                    <?php showUserLinks($user); ?>
                     <li><a href="about.php">Seller Information</a></li>
-                    <li><a class="cart-button" href="shoppingCart.php">Shopping Cart</a></li>
+                    <?php showCartLink(); ?>
                     <!-- Task 2: botones de estilo, llaman a funciones de darkmode.js -->
                     <!-- Task 2: style buttons, they call functions of darkmode.js -->
                     <li><button type="button" onclick="toggleDark()">Dark mode</button></li>
@@ -27,27 +47,49 @@
         </div>
         <div class="container narrow">
             <h1>Customer Login</h1>
+            <?php if ($user == NULL) { ?>
             <p>Please enter your credentials to access your account.</p>
-            <form action="customer.php" method="get">
-                <p>
-                    <label for="username">Username:</label>
-                    <input type="text" id="username" name="username">
-                    <span class="message" id="usernameMessage"></span>
-                </p>
-                <p>
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password">
-                    <span class="message" id="passwordMessage"></span>
-                </p>
-                <!-- primer boton al registro, al formulario. -->
-                <!-- first button goes to the registration, second one sends the form -->
-                <p>
-                    <a href="registration.php"><button type="button" class="secondary">Go to Registration</button></a>
-                    <!-- Task 1: el boton valida y solo si todo esta bien va a customer.php -->
-                    <!-- Task 1: the button validates and only goes to customer.php if all is correct -->
-                    <button type="button" onclick="checkLogin()">Login</button>
-                </p>
-            </form>
+            <?php showFeedback($error, ""); ?>
+            <?php showLoginForm(); ?>
+            <?php } else if ($user["role"] === "admin") { ?>
+            <!-- Sheet 5 Task 2: al entrar, el admin ve sus pedidos nuevos -->
+            <!-- Sheet 5 Task 2: after logging in, the admin sees the new orders -->
+            <p>You are logged in as <?php echo $user["username"]; ?>.</p>
+            <?php showFeedback("", ""); ?>
+            <div class="card">
+                <h2>New orders</h2>
+                <?php if (count($newOrders) == 0) { ?>
+                <p class="left">There are no new orders.</p>
+                <?php } else { ?>
+                <div class="table-scroll">
+                    <table class="shop-table">
+                        <tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th></tr>
+                        <?php foreach ($newOrders as $order) { ?>
+                        <tr>
+                            <td>#<?php echo $order["id"]; ?></td>
+                            <td><?php echo $order["username"]; ?></td>
+                            <td><?php echo $order["date"]; ?></td>
+                            <td><?php echo $order["total"]; ?> EUR</td>
+                        </tr>
+                        <?php } ?>
+                    </table>
+                </div>
+                <?php } ?>
+                <ul class="button-list">
+                    <li><a class="button-link" href="admin.php">Manage orders</a></li>
+                </ul>
+            </div>
+            <?php } else { ?>
+            <div class="card centered">
+                <h2>Welcome, <?php echo $user["username"]; ?>!</h2>
+                <p>You are logged in.</p>
+                <ul class="button-list">
+                    <li><a class="button-link" href="customer.php">My profile</a></li>
+                    <li><a class="button-link" href="orders.php">My orders</a></li>
+                    <li><a class="button-link outline" href="shoppingCart.php">Shopping cart</a></li>
+                </ul>
+            </div>
+            <?php } ?>
             <p>
                 <a href="index.php">Return to Homepage</a>
             </p>

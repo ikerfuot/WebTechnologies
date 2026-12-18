@@ -222,6 +222,17 @@ a.button-link.outline:hover {
     background-color: var(--dark-green);
 }
 
+/* Sheet 5 Task 1: el enlace del carrito ahora es un icono */
+/* Sheet 5 Task 1: the cart link is an icon now */
+.menu a.cart-button:link,
+.menu a.cart-button:visited {
+    padding: 4px 12px;
+}
+
+.menu a.cart-button img {
+    display: inline-block;
+}
+
 /* Task 2: botones Dark mode y Layout del menu */
 /* Task 2: Dark mode and Layout buttons of the menu */
 .menu button {
@@ -788,6 +799,306 @@ form.compare-form select {
 .button-list li {
     display: inline-block;
     margin: 5px;
+}
+
+/* Sheet 5 Task 1: avisos de error y de que todo ha ido bien */
+/* Sheet 5 Task 1: messages for errors and for success */
+.feedback {
+    font-weight: bold;
+}
+
+.feedback.bad {
+    background-color: var(--light-red);
+    border-left: 5px solid var(--red);
+}
+
+.feedback.good {
+    background-color: var(--light-green);
+    border-left: 5px solid var(--green);
+}
+
+/* Boton de enviar secundario y boton desactivado */
+/* Secondary submit button and disabled button */
+input[type="submit"].secondary {
+    background-color: var(--card);
+    color: var(--green);
+}
+
+input[type="submit"].secondary:hover {
+    background-color: var(--light-green);
+}
+
+input[type="submit"][disabled],
+input[type="submit"][disabled]:hover {
+    background-color: var(--border);
+    border: 2px solid var(--border);
+    color: gray;
+}
+
+/* Formularios sin marco, ya estan dentro de una tarjeta o de una tabla */
+/* Forms without frame, they are already inside a card or a table */
+form.plain-form,
+form.action-form,
+form.row-form {
+    width: 100%;
+    padding: 0;
+    margin: 10px 0 0 0;
+    border-top: none;
+    box-shadow: none;
+    background-color: var(--card);
+}
+
+form.row-form {
+    margin: 0;
+    min-width: 100px;
+}
+
+form.row-form input[type="number"] {
+    width: 70px;
+}
+
+form.row-form input[type="submit"],
+form.action-form input[type="submit"] {
+    display: inline-block;
+    width: auto;
+    margin: 5px 5px 0 0;
+    padding: 9px 14px;
+}
+
+/* Sheet 5 Task 1: botones de la tarjeta uno debajo de otro, con el mismo ancho */
+/* Sheet 5 Task 1: card buttons one below the other, with the same width */
+.product-list form.plain-form input[type="submit"],
+.product-list form.plain-form button {
+    margin: 5px 0;
+}
+
+select,
+fieldset {
+    border: 2px solid var(--border);
+    border-radius: 4px;
+}
+
+select {
+    padding: 10px 12px;
+    background-color: var(--card);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
+    max-width: 100%;
+}
+
+fieldset {
+    margin-bottom: 15px;
+}
+
+/* Sheet 5 Task 1: tablas del carrito, pedidos y clientes */
+/* Sheet 5 Task 1: tables of the cart, orders and customers */
+.table-scroll {
+    overflow-x: auto;
+}
+
+.shop-table th {
+    width: auto;
+}
+
+.card p.left,
+.totals p,
+.order p {
+    text-align: left;
+}
+
+.totals p {
+    margin: 5px 0;
+}
+
+.totals p.discount,
+.discount-note,
+.blocked-note,
+.reason {
+    font-weight: bold;
+}
+
+/* Sheet 5 Task 3: el descuento en naranja */
+/* Sheet 5 Task 3: the discount in orange */
+.totals p.discount,
+.discount-note {
+    color: var(--orange);
+}
+
+.blocked-note,
+.reason {
+    color: var(--red);
+}
+
+.login-box {
+    max-width: 450px;
+    margin: auto;
+}
+
+.login-box h2 {
+    text-align: center;
+}
+
+/* Sheet 5 Task 2: etiqueta con el estado del pedido */
+/* Sheet 5 Task 2: label with the state of the order */
+.state {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.state.ordered {
+    background-color: var(--orange);
+}
+
+.state.shipped {
+    background-color: var(--dark-green);
+}
+
+.state.finished {
+    background-color: var(--green);
+}
+
+.state.canceled {
+    background-color: gray;
+}
+
+.state.rejected {
+    background-color: var(--red);
+}
+
+/* Sheet 5 Task 2: pestanas con las cuatro vistas del admin */
+/* Sheet 5 Task 2: tabs with the four views of the admin */
+.tabs {
+    display: flex;
+    flex-flow: row wrap;
+    list-style-type: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.tabs li {
+    margin: 5px;
+}
+
+.tabs a:link,
+.tabs a:visited {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 5px;
+    border: 2px solid var(--green);
+    background-color: var(--card);
+    color: var(--green);
+}
+
+.tabs a:hover {
+    background-color: var(--light-green);
+    text-decoration: none;
+}
+
+.tabs a.active:link,
+.tabs a.active:visited {
+    background-color: var(--green);
+    color: white;
+}
+
+/* Sheet 5 Task 4: barra de envio gratis */
+/* Sheet 5 Task 4: free delivery bar */
+.delivery {
+    margin: 20px 0;
+}
+
+.delivery p {
+    text-align: left;
+    font-weight: bold;
+}
+
+.delivery-bar {
+    height: 14px;
+    background-color: var(--gray-bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+/* La barra crece desde 0 hasta el ancho de su clase step */
+/* The bar grows from 0 to the width of its step class */
+.delivery-fill {
+    height: 100%;
+    background-color: var(--green);
+    animation: fillBar 1.2s ease-out;
+}
+
+@keyframes fillBar {
+    0% {
+        width: 0;
+    }
+}
+
+.step-0 {
+    width: 0;
+}
+
+.step-1 {
+    width: 10%;
+}
+
+.step-2 {
+    width: 20%;
+}
+
+.step-3 {
+    width: 30%;
+}
+
+.step-4 {
+    width: 40%;
+}
+
+.step-5 {
+    width: 50%;
+}
+
+.step-6 {
+    width: 60%;
+}
+
+.step-7 {
+    width: 70%;
+}
+
+.step-8 {
+    width: 80%;
+}
+
+.step-9 {
+    width: 90%;
+}
+
+.step-10 {
+    width: 100%;
+}
+
+/* Con envio gratis el texto late dos veces */
+/* With free delivery the text pulses two times */
+.delivery p.delivery-done {
+    color: var(--green);
+    animation: pulse 1s ease-in-out 2;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
 /* Task 2: formato vertical (movil), repite lo de la media query de abajo */

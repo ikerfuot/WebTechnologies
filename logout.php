@@ -1,3 +1,11 @@
+<?php
+    // Sheet 5 Task 1: se vacia la sesion, usuario y carrito
+    // Sheet 5 Task 1: the session is emptied, user and cart
+    session_start();
+    $_SESSION = array();
+    require_once 'functions.php';
+    $user = currentUser();
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -15,9 +23,9 @@
             <div class="menu">
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="login.php">Customer Area</a></li>
+                    <?php showUserLinks($user); ?>
                     <li><a href="about.php">Seller Information</a></li>
-                    <li><a class="cart-button" href="shoppingCart.php">Shopping Cart</a></li>
+                    <?php showCartLink(); ?>
                     <!-- Task 2: botones de estilo, llaman a funciones de darkmode.js -->
                     <!-- Task 2: style buttons, they call functions of darkmode.js -->
                     <li><button type="button" onclick="toggleDark()">Dark mode</button></li>

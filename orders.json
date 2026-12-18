@@ -1,0 +1,214 @@
+{
+    "order": [
+        {
+            "id": 1,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 1,
+                    "name": "Fresh Atlantic Salmon Fillet",
+                    "price": "12.99",
+                    "quantity": 2
+                },
+                {
+                    "pid": 3,
+                    "name": "Gilt-Head Bream",
+                    "price": "9.95",
+                    "quantity": 1
+                }
+            ],
+            "subtotal": "35.93",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "6.83",
+            "total": "42.76",
+            "date": "05.10.2026 18:12",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 2,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 5,
+                    "name": "Chicken Breast Fillet",
+                    "price": "6.49",
+                    "quantity": 3
+                }
+            ],
+            "subtotal": "19.47",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "3.70",
+            "total": "23.17",
+            "date": "12.10.2026 11:40",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 3,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 2,
+                    "name": "Wild Sea Bass",
+                    "price": "14.50",
+                    "quantity": 1
+                },
+                {
+                    "pid": 10,
+                    "name": "Fresh Mussels",
+                    "price": "5.99",
+                    "quantity": 2
+                }
+            ],
+            "subtotal": "26.48",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "5.03",
+            "total": "31.51",
+            "date": "19.10.2026 09:25",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 4,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 7,
+                    "name": "Beef Sirloin Steak",
+                    "price": "18.90",
+                    "quantity": 2
+                }
+            ],
+            "subtotal": "37.80",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "7.18",
+            "total": "44.98",
+            "date": "26.10.2026 20:03",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 5,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 6,
+                    "name": "Turkey Breast",
+                    "price": "7.95",
+                    "quantity": 1
+                },
+                {
+                    "pid": 8,
+                    "name": "Pork Loin",
+                    "price": "8.25",
+                    "quantity": 2
+                }
+            ],
+            "subtotal": "24.45",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "4.65",
+            "total": "29.10",
+            "date": "02.11.2026 13:51",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 6,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 9,
+                    "name": "Fresh King Prawns",
+                    "price": "16.40",
+                    "quantity": 2
+                }
+            ],
+            "subtotal": "32.80",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "6.23",
+            "total": "39.03",
+            "date": "10.11.2026 17:30",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 7,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 4,
+                    "name": "Fresh Turbot",
+                    "price": "22.75",
+                    "quantity": 1
+                }
+            ],
+            "subtotal": "22.75",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "4.32",
+            "total": "27.07",
+            "date": "19.11.2026 10:08",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 8,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 1,
+                    "name": "Fresh Atlantic Salmon Fillet",
+                    "price": "12.99",
+                    "quantity": 1
+                },
+                {
+                    "pid": 5,
+                    "name": "Chicken Breast Fillet",
+                    "price": "6.49",
+                    "quantity": 2
+                }
+            ],
+            "subtotal": "25.97",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "4.93",
+            "total": "30.90",
+            "date": "28.11.2026 12:44",
+            "state": "finished",
+            "reason": ""
+        },
+        {
+            "id": 9,
+            "username": "FreshUser",
+            "items": [
+                {
+                    "pid": 3,
+                    "name": "Gilt-Head Bream",
+                    "price": "9.95",
+                    "quantity": 2
+                },
+                {
+                    "pid": 10,
+                    "name": "Fresh Mussels",
+                    "price": "5.99",
+                    "quantity": 1
+                }
+            ],
+            "subtotal": "25.89",
+            "discountPercent": 0,
+            "discount": "0.00",
+            "tax": "4.92",
+            "total": "30.81",
+            "date": "07.12.2026 19:16",
+            "state": "finished",
+            "reason": ""
+        }
+    ]
+}

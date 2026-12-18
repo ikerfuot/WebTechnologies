@@ -1,3 +1,16 @@
+<?php
+    session_start();
+    require_once 'functions.php';
+
+    // Sheet 5 Task 1: perfil del usuario conectado y cambio de contrasena
+    // Sheet 5 Task 1: profile of the logged in user and password change
+    $error = "";
+    $success = "";
+    $user = currentUser();
+    if ($user != NULL && isset($_POST["profileButton"])) {
+        changePassword($user, $error, $success);
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -15,9 +28,9 @@
             <div class="menu">
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="login.php">Customer Area</a></li>
+                    <?php showUserLinks($user); ?>
                     <li><a href="about.php">Seller Information</a></li>
-                    <li><a class="cart-button" href="shoppingCart.php">Shopping Cart</a></li>
+                    <?php showCartLink(); ?>
                     <!-- Task 2: botones de estilo, llaman a funciones de darkmode.js -->
                     <!-- Task 2: style buttons, they call functions of darkmode.js -->
                     <li><button type="button" onclick="toggleDark()">Dark mode</button></li>
@@ -28,29 +41,33 @@
         <div class="container narrow">
             <h1>Customer Profile</h1>
             <p>Welcome to your personal account area.</p>
-            <form action="customer.php" method="get">
-                <!-- ejemplo de dato, no hay server todavia -->
-                <!-- sample data, there is no server yet -->
+            <?php showFeedback($error, $success); ?>
+            <?php if ($user == NULL) { showAccessNotice("Please log in to see your profile."); } else { ?>
+            <form action="customer.php" method="post">
                 <h2>Personal Information</h2>
                 <p>
                     <label for="username">Username:</label>
-                    <input type="text" id="username" name="username" value="FreshUser">
+                    <input type="text" id="username" name="username" value="<?php echo $user["username"]; ?>" readonly>
                     <span class="message" id="usernameMessage"></span>
                 </p>
                 <p>
-                    <label for="password">Current Password:</label>
-                    <input type="password" id="password" name="password" value="fresh123456">
+                    <label for="currentPassword">Current Password:</label>
+                    <input type="password" id="currentPassword" name="currentPassword">
+                </p>
+                <p>
+                    <label for="password">New Password:</label>
+                    <input type="password" id="password" name="password">
                     <span class="message" id="passwordMessage"></span>
                 </p>
                 <p>
-                    <label for="confirmPassword">Repeat Password:</label>
-                    <input type="password" id="confirmPassword" name="confirmPassword" value="fresh123456">
+                    <label for="confirmPassword">Repeat New Password:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword">
                     <span class="message" id="confirmPasswordMessage"></span>
                 </p>
                 <p>
-                    <!-- Task 1: el boton valida los campos antes de actualizar -->
-                    <!-- Task 1: the button validates the fields before updating -->
-                    <button type="button" onclick="checkProfile()">Update Profile</button>
+                    <!-- Task 1: el boton valida los campos antes de enviar -->
+                    <!-- Task 1: the button validates the fields before sending -->
+                    <input type="submit" name="profileButton" value="Change password" onclick="return checkProfile()">
                 </p>
             </form>
             <div class="card centered">
@@ -60,6 +77,7 @@
                     <li><a class="button-link outline" href="index.php">Return to Homepage</a></li>
                 </ul>
             </div>
+            <?php } ?>
         </div>
         <!-- pie de pagina - footer -->
         <div class="footer">
